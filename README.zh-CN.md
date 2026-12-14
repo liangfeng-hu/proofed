@@ -8,16 +8,18 @@
 
 [![真实运行：REJECT、PASSED、独立校验，随后 STALE_SUBJECT](assets/proofed-red-green.gif)](assets/proofed-red-green.mp4)
 
+*演示录制于 Alpha.3。Alpha.4 修正了回执中的生成器版本，验证步骤不变。*
+
 ## 安装完成闸门 Skill
 
 ```bash
 npx skills add liangfeng-hu/proofed --skill proofed-verify
 ```
 
-Skill 挂在已有编码 Agent 上，不替代 Agent。请从 PyPI 安装零运行时依赖的发行包：
+Skill 挂在已有编码 Agent 上，不替代 Agent。从 PyPI 安装或升级后，用 `proofed --version` 检查版本：
 
 ```bash
-python -m pip install --pre proofed-agent
+python -m pip install --upgrade --pre proofed-agent
 ```
 
 ## 看一次假完成被拒绝
@@ -52,10 +54,10 @@ proofed verify --run-tests
 
 `proofed init` 只需在仓库首次启用时执行。启动任务前请检查 `.proofed.yml` 中识别出的 `pytest`、`unittest` 或 `npm test` 命令。将 `RECEIPT` 换成验证时打印的回执路径。
 
-把闸门加入 PR（已发布的 Alpha.3，参见[回执生成器版本说明](spec/srr-0.1.md#bundle)）：
+把闸门加入 PR（Alpha.4，参见[回执生成器版本说明](spec/srr-0.1.md#bundle)）：
 
 ```yaml
-- uses: liangfeng-hu/proofed@v0.1.0-alpha.3
+- uses: liangfeng-hu/proofed@v0.1.0-alpha.4
 ```
 
 ## Alpha 边界
