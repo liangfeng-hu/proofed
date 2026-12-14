@@ -19,18 +19,20 @@ npx skills add liangfeng-hu/proofed --skill proofed-verify
 The Skill works with existing coding agents; it does not replace them. Install the zero-runtime-dependency distribution from PyPI:
 
 ```bash
-python -m pip install proofed-agent
+python -m pip install --pre proofed-agent
 ```
 
 ## Watch false completion fail
 
 ```console
+$ proofed init
+$ proofed run .
 $ proofed verify
 REJECT: missing tests_passed
 $ proofed verify --run-tests
 PASSED: current code has all required evidence
 $ proofed check-receipt RECEIPT --current .
-VALID: PASSED receipt matches current subject
+VALID: completion receipt passed independent checks
 ```
 
 Change one byte afterward and the old receipt is rejected as `STALE_SUBJECT`. [Run the complete demo](examples/false-completion) in about 30 seconds.
@@ -50,14 +52,12 @@ proofed status
 proofed verify --run-tests
 ```
 
-`proofed init` is the explicit repository opt-in. It currently detects canonical `pytest`, `unittest`, and `npm test` commands.
+`proofed init` opts in once. Review the detected `pytest`, `unittest` or `npm test` command in `.proofed.yml` before starting a run. Replace `RECEIPT` with the printed path.
 
-Make the same gate a PR check:
+Make the gate a PR check (released Alpha.3; see the [producer version note](spec/srr-0.1.md#bundle)):
 
 ```yaml
 - uses: liangfeng-hu/proofed@v0.1.0-alpha.3
-  with:
-    target: .
 ```
 
 ## Go deeper

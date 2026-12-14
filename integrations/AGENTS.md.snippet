@@ -1,8 +1,9 @@
 Before claiming the task is complete:
 
-1. Run `proofed status`.
-2. Satisfy the listed evidence requirements.
+1. In an opted-in repository, run `proofed status`. If no run is active,
+   review the configured checks and start the task with `proofed run .`.
+2. Otherwise, confirm the active intent and follow the listed next action.
 3. Run `proofed verify`.
-4. If tests have not been recorded, run `proofed verify --run-tests`.
-5. Do not claim completion unless the current repository subject is PASSED.
+4. If tests are missing and the commands are authorized, run `proofed verify --run-tests`.
+5. Require PASSED and check its printed path with `proofed check-receipt RECEIPT --current .`.
 
