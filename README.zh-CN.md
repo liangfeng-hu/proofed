@@ -17,18 +17,20 @@ npx skills add liangfeng-hu/proofed --skill proofed-verify
 Skill 挂在已有编码 Agent 上，不替代 Agent。请从 PyPI 安装零运行时依赖的发行包：
 
 ```bash
-python -m pip install proofed-agent
+python -m pip install --pre proofed-agent
 ```
 
 ## 看一次假完成被拒绝
 
 ```console
+$ proofed init
+$ proofed run .
 $ proofed verify
 REJECT: missing tests_passed
 $ proofed verify --run-tests
 PASSED: current code has all required evidence
 $ proofed check-receipt RECEIPT --current .
-VALID: PASSED receipt matches current subject
+VALID: completion receipt passed independent checks
 ```
 
 之后改动一个字节，旧回执就会被拒绝为 `STALE_SUBJECT`。[完整红/绿演示](examples/false-completion)约 30 秒。
@@ -48,14 +50,12 @@ proofed status
 proofed verify --run-tests
 ```
 
-`proofed init` 是仓库级显式启用。当前自动识别 `pytest`、`unittest` 和 `npm test`。
+`proofed init` 只需在仓库首次启用时执行。启动任务前请检查 `.proofed.yml` 中识别出的 `pytest`、`unittest` 或 `npm test` 命令。将 `RECEIPT` 换成验证时打印的回执路径。
 
-把同一闸门加入 PR：
+把闸门加入 PR（已发布的 Alpha.3，参见[回执生成器版本说明](spec/srr-0.1.md#bundle)）：
 
 ```yaml
 - uses: liangfeng-hu/proofed@v0.1.0-alpha.3
-  with:
-    target: .
 ```
 
 ## Alpha 边界

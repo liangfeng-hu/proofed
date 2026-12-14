@@ -69,13 +69,17 @@ class ProofedEndToEndTests(unittest.TestCase):
         return next((self.root / ".proofed" / "receipts").glob("completion-*.json"))
 
     def test_false_completion_red_green_and_stale_subject(self) -> None:
-        self.start_rejected_run()
+        receipt = self.start_rejected_run()
+        rejected = json.loads(receipt.read_text(encoding="utf-8"))["statements"][0]["predicate"]
+        installed_version = version("proofed-agent")
+        self.assertEqual(rejected["producer"]["version"], installed_version)
         with working_directory(self.root):
             code, out, err = call_cli(["verify", "--run-tests"])
             self.assertEqual((code, err), (0, ""))
             self.assertIn("PASSED", out)
-            receipt = next((self.root / ".proofed" / "receipts").glob("completion-*.json"))
             bundle = json.loads(receipt.read_text(encoding="utf-8"))
+            passed = bundle["statements"][0]["predicate"]
+            self.assertEqual(passed["producer"]["version"], installed_version)
             self.assertEqual(verify_bundle(bundle, expected_subject=current_subject(self.root)["digest"]["sha256"]), [])
             self.assertEqual(call_cli(["check-receipt", str(receipt), "--current", "."])[0], 0)
 
@@ -150,7 +154,7 @@ class ProofedEndToEndTests(unittest.TestCase):
     def test_event_or_materialized_state_corruption_fails_closed(self) -> None:
         self.start_rejected_run()
         db = self.root / ".proofed" / "state.db"
-        with sqlite3.connect(db) as connection:
+        with contextlib.closing(sqlite3.connect(db)) as connection:
             connection.execute("UPDATE states SET state_hash=?", ("0" * 64,))
             connection.commit()
         with self.assertRaises(KernelError):

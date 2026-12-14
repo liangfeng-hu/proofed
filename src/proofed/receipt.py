@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from . import __version__
 from .evidence import TEST_RESULT_TYPE
 from .subject import canonical_json, sha256_bytes
 
@@ -66,7 +67,7 @@ def build_completion_statement(
             },
             "producer": {
                 "name": "proofed",
-                "version": "0.1.0-alpha.1",
+                "version": __version__,
                 "trustLevel": trust_level,
                 "environment": producer_environment,
             },

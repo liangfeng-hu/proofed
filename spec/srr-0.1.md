@@ -15,6 +15,12 @@ An SRR bundle is a JSON object with `bundleVersion: "0.1"` and a `statements`
 array. It contains exactly one in-toto Statement v1 using the Completion
 predicate and, when tests are claimed, an in-toto Test Result v0.1 Statement.
 
+`predicate.producer.version` records the emitting CLI's `proofed --version`,
+not the SRR schema version. Releases through Alpha.3 wrote a fixed Alpha.1
+label. Preserve historical receipts and vectors as written; do not infer the
+exact build from that label. Re-run with a known build if attribution matters.
+This field is informational, not a trust or signature check.
+
 The completion statement binds one `repository-state` subject. Its `sha256` is
 the digest of this canonical descriptor:
 
